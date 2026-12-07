@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Générateur de mots de passe robustes, fait par Yusuf: tout se passe dans le navigateur, rien n'est envoyé.">
+    <meta name="theme-color" content="#121212">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Cyberfolio de Yusuf">
+    <meta property="og:title" content="Générateur de mots de passe, Cyberfolio de Yusuf">
+    <meta property="og:description" content="Mots de passe robustes générés dans le navigateur avec crypto.getRandomValues.">
+    <meta property="og:url" content="https://cyberfolio-6sg.pages.dev/generateur.html">
+    <meta property="og:image" content="https://cyberfolio-6sg.pages.dev/img/partage.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Bannière du cyberfolio de Yusuf avec un cadenas bleu">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="alternate" hreflang="en" href="https://cyberfolio-6sg.pages.dev/en/password-generator.html">
+    <link rel="icon" href="img/cadenas.ico">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+    <script src="js/generateur.js" defer></script>
+    <title>Générateur de mots de passe, Cyberfolio de Yusuf</title>
+</head>
+<body>
+    <header>
+        <p>Cyberfolio de Yusuf</p>
+        <button type="button" id="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+        <nav id="main-nav">
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="realisations.html">Réalisations</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a class="lang-switch" href="en/password-generator.html" hreflang="en" lang="en">EN</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h1>Générateur de mots de passe</h1>
+
+        <section>
+            <h2>Mot de passe</h2>
+            <div class="generator">
+                <label for="gen-output" class="visually-hidden">Mot de passe généré</label>
+                <output id="gen-output" class="gen-output" aria-live="polite"></output>
+
+                <div class="gen-actions">
+                    <button type="button" id="gen-new" class="action-btn">Générer</button>
+                    <button type="button" id="gen-copy" class="action-btn secondary">Copier</button>
+                </div>
+                <p id="gen-copy-status" class="gen-status" role="status"></p>
+
+                <div class="gen-strength">
+                    <meter id="gen-meter" min="0" max="128" low="60" high="80" optimum="128" value="0"></meter>
+                    <p id="gen-strength-text"></p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Réglages</h2>
+            <div class="generator">
+                <label for="gen-length">Longueur: <span id="gen-length-value">16</span> caractères</label>
+                <input type="range" id="gen-length" min="8" max="64" value="16">
+
+                <fieldset class="gen-options">
+                    <legend>Caractères utilisés</legend>
+                    <label><input type="checkbox" id="opt-lower" checked> Minuscules (a-z)</label>
+                    <label><input type="checkbox" id="opt-upper" checked> Majuscules (A-Z)</label>
+                    <label><input type="checkbox" id="opt-digits" checked> Chiffres (0-9)</label>
+                    <label><input type="checkbox" id="opt-symbols" checked> Symboles (!@#...)</label>
+                </fieldset>
+            </div>
+        </section>
+
+        <section>
+            <h2>Comment ça marche</h2>
+            <p>Le hasard vient de <code>crypto.getRandomValues</code>, le générateur cryptographique du navigateur, et non de <code>Math.random</code>, qui est prévisible.</p>
+            <p>Chaque caractère est tiré sans biais (les valeurs qui fausseraient la répartition sont rejetées puis retirées).</p>
+            <p>La force est estimée en bits d'entropie: longueur × log2(nombre de caractères possibles). Au-delà de 80 bits, un mot de passe est hors de portée d'une attaque par force brute.</p>
+            <p>Tout se passe dans votre navigateur: aucun mot de passe n'est envoyé ni enregistré.</p>
+        </section>
+    </main>
+    <footer>
+        <p>© Copyright 2026 · <a href="securite.html">Sécurité de ce site</a></p>
+    </footer>
+</body>
+</html>

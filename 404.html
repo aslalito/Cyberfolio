@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex"> <!-- les moteurs de recherche n'indexent pas cette page -->
+    <meta name="theme-color" content="#121212">
+    <link rel="icon" href="/img/cadenas.ico">
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/main.js" defer></script>
+    <title>Page introuvable, Cyberfolio de Yusuf</title>
+</head>
+<body>
+    <header>
+        <p>Cyberfolio de Yusuf</p>
+        <button type="button" id="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+        <nav id="main-nav">
+            <ul>
+                <li><a href="/index.html">Accueil</a></li>
+                <li><a href="/realisations.html">Réalisations</a></li>
+                <li><a href="/contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h1>Erreur 404</h1>
+        <section>
+            <h2>Accès refusé par le pare-feu… ou page inexistante</h2>
+            <p class="terminal">$ curl cette-page<br>curl: (404) Not Found</p>
+            <p>Cette page n'existe pas, ou elle a été déplacée.</p>
+            <p><a href="/index.html">← Retour à l'accueil</a></p>
+        </section>
+    </main>
+    <footer>
+        <p>© Copyright 2026 · <a href="/securite.html">Sécurité de ce site</a></p>
+    </footer>
+</body>
+</html>

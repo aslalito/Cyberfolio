@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="GUARDIA-NET: infrastructure d'entreprise virtualisée sous GNS3 en 8 jours, avec pare-feu pfSense, DMZ, Active Directory et supervision Zabbix.">
+    <meta name="theme-color" content="#121212">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Cyberfolio de Yusuf">
+    <meta property="og:title" content="GUARDIA-NET, Cyberfolio de Yusuf">
+    <meta property="og:description" content="Infrastructure d'entreprise sous GNS3: pfSense, DMZ, Active Directory, supervision Zabbix.">
+    <meta property="og:url" content="https://cyberfolio-6sg.pages.dev/projet-guardia-net.html">
+    <meta property="og:image" content="https://cyberfolio-6sg.pages.dev/img/partage.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="alternate" hreflang="en" href="https://cyberfolio-6sg.pages.dev/en/project-guardia-net.html">
+    <link rel="icon" href="img/cadenas.ico">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+    <title>GUARDIA-NET, Cyberfolio de Yusuf</title>
+</head>
+<body>
+    <header>
+        <p>Cyberfolio de Yusuf</p>
+        <button type="button" id="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+        <nav id="main-nav">
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="realisations.html">Réalisations</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a class="lang-switch" href="en/project-guardia-net.html" hreflang="en" lang="en">EN</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <p class="breadcrumb"><a href="realisations.html">← Réalisations</a></p>
+        <h1>GUARDIA-NET</h1>
+        <p class="subtitle">Infrastructure d'entreprise sous GNS3 · Projet d'école · 2 au 13 novembre 2026</p>
+
+        <section>
+            <h2>Le contexte</h2>
+            <p>Concevoir et déployer en 8 jours l'infrastructure complète d'une entreprise, entièrement virtualisée sous GNS3, puis la présenter en soutenance.</p>
+        </section>
+
+        <section>
+            <h2>Schéma simplifié</h2>
+            <figure class="diagram">
+                <svg viewBox="0 0 640 400" role="img" aria-labelledby="net-title net-desc">
+                    <title id="net-title">Topologie simplifiée de GUARDIA-NET</title>
+                    <desc id="net-desc">Internet arrive sur le pare-feu pfSense, qui sépare la DMZ et le réseau interne. Le réseau interne passe par des switches Cisco avec VLAN et trunks et contient le contrôleur Active Directory, le serveur de supervision Zabbix et les postes.</desc>
+                    <rect class="node cloud" x="250" y="14" width="140" height="44" rx="22"/>
+                    <text x="320" y="42">Internet</text>
+                    <line class="link" x1="320" y1="58" x2="320" y2="110"/>
+
+                    <rect class="node firewall" x="230" y="110" width="180" height="56" rx="10"/>
+                    <text x="320" y="135">pfSense</text>
+                    <text class="small" x="320" y="154">moindre privilège</text>
+
+                    <line class="link" x1="410" y1="138" x2="490" y2="138"/>
+                    <rect class="node dmz" x="490" y="114" width="130" height="48" rx="10"/>
+                    <text x="555" y="143">DMZ</text>
+
+                    <line class="link" x1="320" y1="166" x2="320" y2="220"/>
+                    <rect class="node core" x="210" y="220" width="220" height="50" rx="10"/>
+                    <text x="320" y="244">Switches Cisco</text>
+                    <text class="small" x="320" y="261">VLAN · trunks · LACP</text>
+
+                    <line class="link" x1="250" y1="270" x2="110" y2="320"/>
+                    <line class="link" x1="320" y1="270" x2="320" y2="320"/>
+                    <line class="link" x1="390" y1="270" x2="530" y2="320"/>
+
+                    <rect class="node vlan" x="30" y="320" width="160" height="50" rx="8"/>
+                    <text x="110" y="342">Active Directory</text>
+                    <text class="small" x="110" y="360">Windows Server</text>
+                    <rect class="node vlan" x="240" y="320" width="160" height="50" rx="8"/>
+                    <text x="320" y="342">Zabbix</text>
+                    <text class="small" x="320" y="360">supervision · logs</text>
+                    <rect class="node vlan" x="450" y="320" width="160" height="50" rx="8"/>
+                    <text x="530" y="350">Postes clients</text>
+                </svg>
+                <figcaption>Schéma simplifié: les VM et VLAN réels sont plus nombreux.</figcaption>
+            </figure>
+        </section>
+
+        <section>
+            <h2>Ce que j'ai fait</h2>
+            <ul class="security-list">
+                <li>Infrastructure de 5 VM sous GNS3, avec routage et commutation Cisco (VLAN, trunks, agrégation LACP).</li>
+                <li>Pare-feu pfSense configuré en moindre privilège: tout est bloqué sauf les flux nécessaires.</li>
+                <li>DMZ séparée du réseau interne pour les services exposés.</li>
+                <li>Domaine Active Directory.</li>
+                <li>Logs centralisés et supervision de l'infrastructure avec Zabbix.</li>
+                <li>Administration des équipements en SSH v2.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>La sécurité</h2>
+            <ul class="security-list">
+                <li><strong>Moindre privilège:</strong> chaque règle du pare-feu ouvre un seul flux précis.</li>
+                <li><strong>DMZ:</strong> si un service exposé est compromis, l'attaquant reste bloqué hors du réseau interne.</li>
+                <li><strong>Supervision:</strong> les logs centralisés permettent de voir une panne ou une attaque, au lieu de la découvrir trop tard.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Ce que j'ai appris</h2>
+            <p>Livrer une infrastructure complète en 8 jours oblige à planifier: adressage, VLAN et règles de pare-feu sont décidés avant de lancer la première VM.</p>
+            <p>Présenter en soutenance m'a appris à expliquer chaque choix technique.</p>
+        </section>
+
+        <section>
+            <h2>Compétences</h2>
+            <ul class="tags">
+                <li>GNS3</li><li>Cisco IOS</li><li>VLAN</li><li>LACP</li><li>pfSense</li><li>DMZ</li><li>Active Directory</li><li>Zabbix</li><li>SSH v2</li><li>Journalisation</li>
+            </ul>
+        </section>
+    </main>
+    <footer>
+        <p>© Copyright 2026 · <a href="securite.html">Sécurité de ce site</a></p>
+    </footer>
+</body>
+</html>

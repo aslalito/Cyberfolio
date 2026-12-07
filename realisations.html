@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Projets de Yusuf en cybersécurité et réseau: GUARDIA-LAB, GUARDIA-NET, pfSense, GNS3, Active Directory.">
+    <meta name="theme-color" content="#121212">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Cyberfolio de Yusuf">
+    <meta property="og:title" content="Réalisations, Cyberfolio de Yusuf">
+    <meta property="og:description" content="Projets réseau et cybersécurité: GUARDIA-LAB, GUARDIA-NET, pfSense, GNS3, Active Directory.">
+    <meta property="og:url" content="https://cyberfolio-6sg.pages.dev/realisations.html">
+    <meta property="og:image" content="https://cyberfolio-6sg.pages.dev/img/partage.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Bannière du cyberfolio de Yusuf avec un cadenas bleu">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="alternate" hreflang="en" href="https://cyberfolio-6sg.pages.dev/en/projects.html">
+    <link rel="icon" href="img/cadenas.ico">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+    <title>Réalisations, Cyberfolio de Yusuf</title>
+</head>
+<body>
+    <header>
+        <p>Cyberfolio de Yusuf</p>
+        <button type="button" id="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+        <nav id="main-nav">
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="realisations.html" aria-current="page">Réalisations</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a class="lang-switch" href="en/projects.html" hreflang="en" lang="en">EN</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h1>Mes réalisations</h1>
+
+        <section>
+            <h2>Filtrer</h2>
+            <div class="filters">
+                <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Tous</button>
+                <button type="button" class="filter-btn" data-filter="cours" aria-pressed="false">Cours</button>
+                <button type="button" class="filter-btn" data-filter="perso" aria-pressed="false">Personnel</button>
+            </div>
+        </section>
+
+        <section>
+            <h2>Projets</h2>
+            <div class="projects">
+                <article class="card" data-category="cours">
+                    <h3>Mon cyberfolio</h3>
+                    <p>Site de présentation en HTML, CSS et JavaScript.</p>
+                    <p>Compétences: HTML, CSS, JavaScript</p>
+                </article>
+
+                <article class="card" data-category="perso">
+                    <h3>Calculatrice en Python</h3>
+                    <p>Petit programme pour m'entraîner aux variables, conditions et entrées/sorties.</p>
+                    <p>Compétences: Variables, Conversion, Conditions, I/O, Indentation</p>
+                </article>
+
+                <article class="card" data-category="perso">
+                    <h3>Générateur de mots de passe</h3>
+                    <p>Outil qui crée des mots de passe robustes dans le navigateur, avec un hasard cryptographique et une estimation de la force.</p>
+                    <p>Compétences: sécurité, JavaScript, crypto.getRandomValues</p>
+                    <a class="card-link" href="generateur.html">Essayer le générateur →</a>
+                </article>
+
+                <article class="card" data-category="cours">
+                    <h3>GUARDIA-LAB: réseau d'entreprise segmenté</h3>
+                    <p>Octobre à novembre 2026. <strong>Bloc 1 (Cisco Packet Tracer):</strong> réseau segmenté en 7 VLAN avec trunks 802.1Q, routage inter-VLAN, DHCP/DNS, NAT/PAT, ACL, SSH, port-security, STP/RSTP et EtherChannel.</p>
+                    <p><strong>Bloc 2 (VMware Workstation):</strong> infrastructure virtualisée avec pare-feu pfSense, contrôleur de domaine Windows Server 2025 (AD, DNS, DHCP), postes Windows 11 joints au domaine, serveurs Ubuntu et 3 GPO de sécurité.</p>
+                    <p>Compétences: adressage IPv4, VLAN, ACL, pfSense, Active Directory, GPO, virtualisation</p>
+                    <a class="card-link" href="projet-guardia-lab.html">Voir le projet en détail →</a>
+                </article>
+
+                <article class="card" data-category="cours">
+                    <h3>GUARDIA-NET: GNS3 et pfSense</h3>
+                    <p>2 au 13 novembre 2026. Laboratoire sécurisé avec switches Cisco (VLAN, trunks, LACP) et 5 VM, pare-feu pfSense en moindre privilège, DMZ, SSH v2, logs centralisés et supervision Zabbix.</p>
+                    <p>Compétences: GNS3, Cisco IOS, pfSense, DMZ, journalisation, supervision</p>
+                    <a class="card-link" href="projet-guardia-net.html">Voir le projet en détail →</a>
+                </article>
+
+                <article class="card" data-category="cours">
+                    <h3>Outil de veille: application web et API REST</h3>
+                    <p>Décembre 2026 (en cours). Application PHP/MySQL d'inventaire et de suivi de vulnérabilités pour un client fictif (Atelier Ardoise), alimentée par une API REST en Java (Spring Boot, JDBC) qui expose l'inventaire et le classement des risques.</p>
+                    <p>Sécurité: requêtes préparées contre l'injection SQL, authentification par jeton (Bearer), validation côté serveur, erreurs JSON sans détail technique, secrets dans un fichier .env.</p>
+                    <p>Compétences: PHP, MySQL, Java, Spring Boot, API REST, Git</p>
+                </article>
+
+                <article class="card" data-category="perso">
+                    <h3>Convertisseur de devises en Python</h3>
+                    <p>Application orientée objet qui récupère les taux de change en temps réel via une API, avec une architecture modulaire en classes.</p>
+                    <p>Compétences: Python, POO, API</p>
+                </article>
+            </div>
+        </section>
+
+        <section>
+            <h2>Entraînement CTF</h2>
+            <p>Je pratique régulièrement la cybersécurité offensive et défensive sur TryHackMe.</p>
+            <div class="projects">
+                <article class="card">
+                    <h3>TryHackMe</h3>
+                    <ul class="stats">
+                        <li><strong>2600+</strong> points</li>
+                        <li><strong>Top 15%</strong></li>
+                        <li><strong>35+</strong> rooms</li>
+                    </ul>
+                    <p>Parcours Pre-Security terminé. Fondamentaux réseau, reconnaissance avec Nmap, administration Linux, bases d'Active Directory.</p>
+                    <ul class="tags"><li>Modèle OSI</li><li>Réseaux locaux (LAN)</li><li>Paquets et trames</li><li>DNS</li><li>HTTP</li><li>Fonctionnement du web</li><li>Ligne de commande Linux</li><li>Bases offensives et défensives</li></ul>
+                    <a class="card-link" href="https://tryhackme.com/p/aslalito" target="_blank" rel="noopener noreferrer">Voir mon profil →</a>
+                </article>
+            </div>
+            <p class="note">Chiffres de décembre 2026.</p>
+        </section>
+    </main>
+    <footer>
+        <p>© Copyright 2026 · <a href="securite.html">Sécurité de ce site</a></p>
+    </footer>
+</body>
+</html>

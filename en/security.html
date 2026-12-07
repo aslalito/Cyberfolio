@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="The security choices behind Yusuf's cyberfolio: CSP, no third parties, no form, and their limits.">
+    <meta name="theme-color" content="#121212">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Yusuf's Cyberfolio">
+    <meta property="og:title" content="Security of this site, Yusuf's Cyberfolio">
+    <meta property="og:description" content="How this cyberfolio is protected, and what it does not protect.">
+    <meta property="og:url" content="https://cyberfolio-6sg.pages.dev/en/security.html">
+    <meta property="og:image" content="https://cyberfolio-6sg.pages.dev/img/partage.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="alternate" hreflang="fr" href="https://cyberfolio-6sg.pages.dev/securite.html">
+    <link rel="icon" href="../img/cadenas.ico">
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/main.js" defer></script>
+    <title>Security of this site, Yusuf's Cyberfolio</title>
+</head>
+<body>
+    <header>
+        <p>Yusuf's Cyberfolio</p>
+        <button type="button" id="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+        <nav id="main-nav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a class="lang-switch" href="../securite.html" hreflang="fr" lang="fr">FR</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h1>Security of this site</h1>
+
+        <section>
+            <h2>The principle</h2>
+            <p>A cybersecurity site should practise what it presents. This one follows a simple rule: the fewer moving parts, the fewer possible flaws.</p>
+        </section>
+
+        <section>
+            <h2>No third parties</h2>
+            <p>No Google Fonts, no analytics, no external JavaScript library, no ads.</p>
+            <p>Everything that loads comes from this site. No visitor is tracked, and no outside service can inject code.</p>
+        </section>
+
+        <section>
+            <h2>Content-Security-Policy</h2>
+            <p>Every page declares a content security policy (CSP) that the browser enforces:</p>
+            <ul class="security-list">
+                <li><code>default-src 'self'</code>: by default, only this site's resources are allowed.</li>
+                <li><code>script-src 'self'</code>: no inline or external scripts. An injected <code>&lt;script&gt;</code> would be blocked.</li>
+                <li><code>style-src 'self'</code> and <code>img-src 'self'</code>: styles and images only from this site.</li>
+                <li><code>object-src 'none'</code>: no plugins (Flash, applets).</li>
+                <li><code>base-uri 'self'</code>: prevents hijacking every relative link with a <code>&lt;base&gt;</code> tag.</li>
+                <li><code>form-action 'none'</code>: no data can be sent through a form.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>No form</h2>
+            <p>The site has no server. A contact form could not have sent anything, and it would have invited visitors to type personal data for nothing.</p>
+            <p>The Contact page therefore offers plain links: email, LinkedIn and GitHub.</p>
+        </section>
+
+        <section>
+            <h2>Links and JavaScript</h2>
+            <ul class="security-list">
+                <li>External links use <code>rel="noopener noreferrer"</code>: the opened page cannot control this tab.</li>
+                <li>The <code>strict-origin-when-cross-origin</code> policy limits what is sent to other sites.</li>
+                <li>The JavaScript never uses <code>innerHTML</code> with data: text goes through <code>textContent</code>.</li>
+                <li>No <code>onclick</code> in the HTML: every event goes through <code>addEventListener</code>.</li>
+                <li>The <a href="password-generator.html">password generator</a> uses <code>crypto.getRandomValues</code> and nothing leaves the browser.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>HTTP headers</h2>
+            <p>This site is hosted on Cloudflare Pages, which lets it choose the HTTP headers sent with every page (<code>_headers</code> file):</p>
+            <ul class="security-list">
+                <li><code>Content-Security-Policy</code>: the same CSP, but as a full header, with <code>frame-ancestors 'none'</code> added.</li>
+                <li><code>frame-ancestors 'none'</code> and <code>X-Frame-Options: DENY</code>: no other site can show this one inside a frame (protection against clickjacking).</li>
+                <li><code>X-Content-Type-Options: nosniff</code>: the browser does not guess a file's type.</li>
+                <li><code>Permissions-Policy</code>: camera, microphone and geolocation are disabled.</li>
+                <li><code>Strict-Transport-Security</code>: the browser only uses HTTPS for this site.</li>
+            </ul>
+            <p>The CSP <code>&lt;meta&gt;</code> tag stays in every page, as a second layer if the headers were ever missing.</p>
+        </section>
+    </main>
+    <footer>
+        <p>© Copyright 2026 · <a href="security.html" aria-current="page">Security of this site</a></p>
+    </footer>
+</body>
+</html>

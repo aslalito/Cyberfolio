@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="GUARDIA-LAB: company network segmented into VLANs in Cisco Packet Tracer, then a virtualised infrastructure with pfSense and Active Directory.">
+    <meta name="theme-color" content="#121212">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Yusuf's Cyberfolio">
+    <meta property="og:title" content="GUARDIA-LAB, Yusuf's Cyberfolio">
+    <meta property="og:description" content="Company network segmented into VLANs, hardened and tested with an intrusion scenario.">
+    <meta property="og:url" content="https://cyberfolio-6sg.pages.dev/en/project-guardia-lab.html">
+    <meta property="og:image" content="https://cyberfolio-6sg.pages.dev/img/partage.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="alternate" hreflang="fr" href="https://cyberfolio-6sg.pages.dev/projet-guardia-lab.html">
+    <link rel="icon" href="../img/cadenas.ico">
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/main.js" defer></script>
+    <title>GUARDIA-LAB, Yusuf's Cyberfolio</title>
+</head>
+<body>
+    <header>
+        <p>Yusuf's Cyberfolio</p>
+        <button type="button" id="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+        <nav id="main-nav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a class="lang-switch" href="../projet-guardia-lab.html" hreflang="fr" lang="fr">FR</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <p class="breadcrumb"><a href="projects.html">← Projects</a></p>
+        <h1>GUARDIA-LAB</h1>
+        <p class="subtitle">Segmented company network · School project · October to November 2026</p>
+
+        <section>
+            <h2>The context</h2>
+            <p>Design the network of a fictional company by separating its departments, so that one compromised machine does not give access to the whole network.</p>
+            <p>The project had two parts: the physical network in Cisco Packet Tracer, then the server infrastructure virtualised in VMware Workstation.</p>
+        </section>
+
+        <section>
+            <h2>Simplified diagram</h2>
+            <figure class="diagram">
+                <svg viewBox="0 0 640 420" role="img" aria-labelledby="lab-title lab-desc">
+                    <title id="lab-title">Simplified GUARDIA-LAB topology</title>
+                    <desc id="lab-desc">The ISP is linked by a static route to the multilayer switch, which handles inter-VLAN routing and hosts the DMZ. Two access switches connect to the core through 802.1Q trunks bundled in EtherChannel and serve the users, management, IT, servers and admin VLANs.</desc>
+                    <rect class="node cloud" x="250" y="14" width="140" height="44" rx="22"/>
+                    <text x="320" y="42">ISP</text>
+                    <line class="link" x1="320" y1="58" x2="320" y2="120"/>
+                    <text class="label" x="380" y="94">static route</text>
+
+                    <rect class="node core" x="210" y="120" width="220" height="56" rx="10"/>
+                    <text x="320" y="145">Multilayer switch</text>
+                    <text class="small" x="320" y="164">inter-VLAN routing</text>
+
+                    <line class="link" x1="430" y1="148" x2="510" y2="148"/>
+                    <rect class="node dmz" x="510" y="124" width="110" height="48" rx="10"/>
+                    <text x="565" y="153">DMZ</text>
+
+                    <line class="link thick" x1="270" y1="176" x2="150" y2="250"/>
+                    <line class="link thick" x1="370" y1="176" x2="490" y2="250"/>
+                    <text class="label" x="320" y="222">EtherChannel · 802.1Q trunks</text>
+
+                    <rect class="node" x="60" y="250" width="180" height="46" rx="10"/>
+                    <text x="150" y="278">Access switch 1</text>
+                    <rect class="node" x="400" y="250" width="180" height="46" rx="10"/>
+                    <text x="490" y="278">Access switch 2</text>
+
+                    <line class="link" x1="110" y1="296" x2="80" y2="340"/>
+                    <line class="link" x1="190" y1="296" x2="220" y2="340"/>
+                    <line class="link" x1="440" y1="296" x2="400" y2="340"/>
+                    <line class="link" x1="490" y1="296" x2="510" y2="340"/>
+                    <line class="link" x1="540" y1="296" x2="600" y2="340"/>
+
+                    <rect class="node vlan" x="20" y="340" width="120" height="40" rx="8"/>
+                    <text x="80" y="365">Users</text>
+                    <rect class="node vlan" x="160" y="340" width="120" height="40" rx="8"/>
+                    <text x="220" y="365">Management</text>
+                    <rect class="node vlan" x="350" y="340" width="100" height="40" rx="8"/>
+                    <text x="400" y="365">IT</text>
+                    <rect class="node vlan" x="460" y="340" width="100" height="40" rx="8"/>
+                    <text x="510" y="365">Servers</text>
+                    <rect class="node vlan" x="568" y="340" width="68" height="40" rx="8"/>
+                    <text class="small" x="602" y="365">Admin</text>
+                    <text class="label" x="320" y="408">Each green box = one VLAN with its own DHCP server</text>
+                </svg>
+                <figcaption>Simplified diagram of part 1 (Cisco Packet Tracer). The exact split of VLANs between switches is indicative.</figcaption>
+            </figure>
+        </section>
+
+        <section>
+            <h2>What I did</h2>
+            <h3>Part 1: the network (Cisco Packet Tracer)</h3>
+            <ul class="security-list">
+                <li>VLAN segmentation: users, management, IT, servers, network admin, plus a DMZ.</li>
+                <li>Inter-VLAN routing on a multilayer switch, static route to the ISP, NAT/PAT.</li>
+                <li>802.1Q trunks bundled in EtherChannel, Rapid PVST+ against loops.</li>
+                <li>One DHCP server per VLAN, DNS, ACLs between zones.</li>
+            </ul>
+            <h3>Part 2: the servers (VMware Workstation)</h3>
+            <ul class="security-list">
+                <li>pfSense firewall between zones.</li>
+                <li>Windows Server 2025 domain controller (Active Directory, DNS, DHCP).</li>
+                <li>Domain-joined Windows 11 clients, Ubuntu servers.</li>
+                <li>3 security GPOs applied to the clients.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Security</h2>
+            <ul class="security-list">
+                <li><strong>Port security (MAC sticky):</strong> a port only accepts the MAC address of the machine first plugged into it. Validated with an intrusion scenario.</li>
+                <li><strong>SSHv2 only</strong> to manage the devices, Telnet disabled.</li>
+                <li><strong>Segmentation:</strong> a compromised machine in the users VLAN cannot directly reach the servers or the admin network.</li>
+                <li><strong>Testing:</strong> connectivity and DNS checked VLAN by VLAN.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>What I learned</h2>
+            <p>Design the segmentation before cabling: every VLAN, route and rule needs a reason.</p>
+            <p>A security measure is only validated once you have tested it by playing the attacker.</p>
+        </section>
+
+        <section>
+            <h2>Skills</h2>
+            <ul class="tags">
+                <li>VLAN</li><li>802.1Q</li><li>EtherChannel</li><li>Rapid PVST+</li><li>DHCP</li><li>NAT/PAT</li><li>ACL</li><li>Port security</li><li>SSHv2</li><li>pfSense</li><li>Active Directory</li><li>GPO</li><li>VMware</li>
+            </ul>
+        </section>
+    </main>
+    <footer>
+        <p>© Copyright 2026 · <a href="security.html">Security of this site</a></p>
+    </footer>
+</body>
+</html>
